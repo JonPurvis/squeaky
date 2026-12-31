@@ -59,4 +59,5 @@ jobs:
       run: composer update --${{ matrix.dependency-version }} --no-interaction --prefer-dist
 
     - name: Unit Tests
-      run: composer test:unit
+      # Parallel workers all rewrite Testbench's services.php, which Windows can refuse with "Access is denied".
+      run: ${{ matrix.os == 'windows-latest' && 'php vendor/bin/pest --coverage' || 'composer test:unit' }}
