@@ -75,7 +75,7 @@ class Clean implements ValidationRule
     {
         foreach ($locales as $locale) {
             if (! is_string($locale) && ! $locale instanceof Locale) {
-                throw new InvalidArgumentException('The locale must be a string or JonPurvis\Squeaky\Enums\Locale enum.');
+                throw new InvalidArgumentException('The locale must be a string or '.Locale::class.' enum.');
             }
 
             if (! Config::has($this->configFileName($locale))) {

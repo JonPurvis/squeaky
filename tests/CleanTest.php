@@ -71,7 +71,7 @@ it('throws an exception if one of the locales is not a string or enum', function
     )->passes();
 })->throws(
     exception: InvalidArgumentException::class,
-    exceptionMessage: 'The locale must be a string or JonPurvis\Squeaky\Enums\Locale enum.',
+    exceptionMessage: 'The locale must be a string or '.Locale::class.' enum.',
 );
 
 it('throws an exception if one of the locales does not have a profanity config list', function (): void {
